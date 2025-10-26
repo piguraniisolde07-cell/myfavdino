@@ -1,0 +1,85 @@
+import React from 'react' import { motion } from 'framer-motion'
+
+export default function CuteDinoCompliments() { const compliments = [ // Funny lines 'grabe ang ganda mo sana wag ka pumanget', 'ganda mo pero late ka pa rin', 'ang ganda mo pero mahal mo iba, ouch', 'pretty ka sana kung di ka galit lagi', 'ang ganda mo, legit, di ko alam kung blessing o distraction',
+
+// Sweet thoughts
+'ingat ka palagi, gusto pa kitang kausap bukas',
+'kahit di tayo mag-usap araw-araw, nandito pa rin ako',
+'you make ordinary days feel special',
+'ang saya ko kapag ikaw kausap ko',
+'kahit simpleng reply mo, saya ko na agad',
+'ikaw yung reason bakit di ako tinatamad maging mabait',
+'your laugh makes everything lighter',
+'di ko sinasadya, pero gusto na talaga kita',
+'you’re proof that kindness can look this pretty',
+'hindi man ako makulit, pero ikaw nasa isip ko madalas'
+
+]
+
+return ( <div className="min-h-screen bg-gradient-to-br from-pink-100 via-rose-50 to-yellow-50 p-6 flex items-center justify-center"> <div className="max-w-4xl w-full bg-white/80 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-10"> <header className="flex items-center gap-4 mb-6"> <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-pink-300 to-rose-300 flex items-center justify-center shadow-lg"> <svg viewBox="0 0 64 64" className="w-12 h-12"> <g> <path d="M12 46c0-8 8-14 16-14s16 6 16 14v6H12v-6z" fill="#f5b4c4"/> <circle cx="22" cy="30" r="6" fill="#f59eb8" /> <circle cx="40" cy="30" r="6" fill="#f59eb8" /> <path d="M6 36c2-6 8-10 16-10 8 0 14 4 18 10" stroke="#c46b84" strokeWidth="1.5" fill="none" strokeLinecap="round"/> <circle cx="24" cy="28" r="1.5" fill="#1f2937"/> <circle cx="42" cy="28" r="1.5" fill="#1f2937"/> </g> </svg> </div>
+
+<div>
+        <h1 className="text-2xl md:text-3xl font-extrabold text-rose-600">Funny + Sweet Dino Thoughts</h1>
+        <p className="text-sm text-slate-600">Half jokes, half feelings — all from your dino admirer</p>
+      </div>
+    </header>
+
+    <main>
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {compliments.map((c, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.05 }}
+            className="relative rounded-xl p-4 bg-gradient-to-tr from-white to-rose-50 border border-rose-100 shadow-sm"
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-12 h-12 flex items-center justify-center text-2xl">🦖</div>
+              <div>
+                <p className="font-semibold text-lg leading-snug text-rose-700">{c}</p>
+                <p className="text-xs text-slate-500 mt-1">— your dino friend</p>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </section>
+
+      <section className="mt-6 flex flex-col md:flex-row gap-4 items-center">
+        <motion.div
+          initial={{ scale: 0.98 }}
+          whileHover={{ scale: 1.02 }}
+          className="flex-1 rounded-xl p-6 bg-gradient-to-br from-rose-50 to-pink-100 border border-rose-100 shadow-lg"
+        >
+          <h3 className="font-bold text-lg text-rose-700">Add your own line</h3>
+          <p className="text-sm text-slate-600 mt-2">Make it funny, flirty, or a little soft—let your inner dino talk.</p>
+
+          <div className="mt-4 flex gap-2">
+            <input className="flex-1 rounded-lg px-3 py-2 border border-rose-200 focus:outline-none focus:ring-2 focus:ring-pink-200" placeholder="e.g. ang ganda mo sana wag ka pumanget" />
+            <button className="px-4 py-2 rounded-lg bg-pink-300 text-white font-semibold">Add</button>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ x: 6, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          className="w-full md:w-64 rounded-xl p-4 bg-pink-50 border border-pink-100 shadow-inner text-center"
+        >
+          <div className="text-4xl">🦕</div>
+          <p className="mt-2 font-semibold text-rose-600">Dino Thoughts</p>
+          <ul className="text-xs text-slate-600 mt-2 text-left">
+            <li>• Dinosaurs went extinct, but your charm won’t</li>
+            <li>• If kindness were a fossil, you’d be the rarest one</li>
+            <li>• Even dinos know—good hearts don’t go out of style</li>
+          </ul>
+        </motion.div>
+      </section>
+
+      <footer className="mt-6 text-center text-xs text-slate-500">
+        Crafted by dinos who laugh, roast, and care a little too much.
+      </footer>
+    </main>
+  </div>
+</div>
+
+) }
